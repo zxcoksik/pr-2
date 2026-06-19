@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ОБЖИГ — обжарочная мастерская</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #1a1209;
+      --card: #241a10;
+      --gold: #c4893a;
+      --gold-light: #d4a055;
+      --cream: #f0e6d6;
+      --muted: #9a8b78;
+      --text: #e8ddd0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Fraunces', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+    }
+
+    .wrap {
+      width: min(720px, 90vw);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(196, 137, 58, 0.15);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.15em;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-left: 24px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--gold-light); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+    }
+
+    .hero .mono {
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--gold);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-radius: 3px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--gold-light);
+      box-shadow: 0 4px 20px rgba(196, 137, 58, 0.3);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid rgba(196, 137, 58, 0.1);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+    }
+
+    /* Menu */
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid rgba(196, 137, 58, 0.12);
+      border-radius: 3px;
+      transition: border-color 0.2s;
+    }
+
+    .menu-item:hover {
+      border-color: rgba(196, 137, 58, 0.35);
+    }
+
+    .menu-item h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .menu-item .desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .menu-item .price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Info block */
+    .info {
+      background: var(--card);
+      border: 1px solid rgba(196, 137, 58, 0.12);
+      border-radius: 3px;
+      padding: 28px;
+    }
+
+    .info p {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .info p:last-child { margin-bottom: 0; }
+
+    .info strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* Subscribe */
+    .subscribe-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .subscribe-form input {
+      flex: 1;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid rgba(196, 137, 58, 0.2);
+      border-radius: 3px;
+      color: var(--cream);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .subscribe-form input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .subscribe-form button {
+      padding: 12px 20px;
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 3px;
+      font-family: 'Fraunces', serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .subscribe-form button:hover { background: var(--gold-light); }
+
+    #msg {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(196, 137, 58, 0.1);
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      nav a { display: none; }
+      .subscribe-form { flex-direction: column; }
+      .menu-item { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="#" class="logo"><span>◉</span> ОБЖИГ</a>
+        <div>
+          <a href="#menu">Меню</a>
+          <a href="#visit">Визит</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="mono">batch №047 · small roast</p>
+        <h1>Кофе с <em>характером</em></h1>
+        <p>Обжариваем маленькими партиями в Москве. Свежее зерно, честный вкус, без лишнего.</p>
+        <a href="#menu" class="btn">Смотреть меню</a>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <h2>Меню</h2>
+        <p class="section-sub">Популярное сегодня</p>
+        <ul class="menu-list">
+          <li class="menu-item">
+            <div>
+              <h3>Эспрессо</h3>
+              <p class="desc mono">ethiopia · 212°c</p>
+            </div>
+            <span class="price">180 ₽</span>
+          </li>
+          <li class="menu-item">
+            <div>
+              <h3>Капучино</h3>
+              <p class="desc mono">colombia · двойной шот</p>
+            </div>
+            <span class="price">260 ₽</span>
+          </li>
+          <li class="menu-item">
+            <div>
+              <h3>V60</h3>
+              <p class="desc mono">kenya · filter</p>
+            </div>
+            <span class="price">340 ₽</span>
+          </li>
+          <li class="menu-item">
+            <div>
+              <h3>Круассан</h3>
+              <p class="desc mono">свежая выпечка</p>
+            </div>
+            <span class="price">220 ₽</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <h2>Как нас найти</h2>
+        <p class="section-sub">Мастерская и кофейня</p>
+        <div class="info">
+          <p><strong>Москва, Большой Патриарший пер., 8</strong></p>
+          <p class="mono">пн–вс 08:00–22:00</p>
+          <p>Здесь обжариваем и наливаем. Можно купить зерно с собой.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="subscribe">
+      <div class="wrap">
+        <h2>Новые партии</h2>
+        <p class="section-sub">Узнавайте о свежей обжарке первыми</p>
+        <form class="subscribe-form" id="form">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">Подписаться</button>
+        </form>
+        <p id="msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="mono">обжарочная мастерская · est. 2019</p>
+      <p style="margin-top:8px"><a href="mailto:hello@obzhig.coffee">hello@obzhig.coffee</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('msg').textContent = 'Спасибо! Вы в списке на новую партию.';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
